@@ -3,8 +3,10 @@ import dotenv from "dotenv";
 import http from "http";
 import jwt from "jsonwebtoken";
 import { Server, Socket } from "socket.io";
+import authRouter from "./routes/auth.routes";
 dotenv.config();
 
+const router = authRouter;
 const PORT = process.env.port;
 const app = express();
 const HTTPServer = http.createServer(app);
@@ -33,5 +35,7 @@ io.on("connection", (socket: Socket) => {
         io.emit("server-message", { msg: "hello from server" });
     });
 });
+
+app.use("/auth", router);
 
 HTTPServer.listen(PORT, () => console.log(`Server connected to ${PORT}`));
